@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#E9DFD2" />
+    <title>Mumin &amp; Enisa</title>
+    <meta name="description" content="Ftesë për dasmën e Mumin &amp; Enisa" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Imperial+Script&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Page 2 names */
+      .names,
+      .names .name {
+        font-family: "Imperial Script", cursive !important;
+      }
+      .name {
+        font-size: clamp(4.4rem, 22vw, 8rem) !important;
+      }
+
+      /* Page 6 names */
+      .final-names {
+        font-family: "Imperial Script", cursive !important;
+        font-size: clamp(3.8rem, 18vw, 6.6rem) !important;
+      }
+
+      .joiner {
+        font-family: "Imperial Script", cursive !important;
+        font-style: normal !important;
+        font-size: 2rem !important;
+        margin-top: 7% !important;
+      }
+    </style>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body class="locked">
+    <!-- Icon sprite (inline so there are no missing files) -->
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path
+          d="M12 21C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.5 1.8C21.5 12 19 15.5 12 21Z"
+        />
+      </symbol>
+      <symbol
+        id="i-calendar"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3.5" y="5" width="17" height="15.5" rx="1.5" />
+        <path d="M3.5 10h17M8 3v4M16 3v4" />
+        <path
+          d="M12 17.2c-2.6-2-3.6-3.2-3.6-4.4a1.8 1.8 0 0 1 3.6-.5 1.8 1.8 0 0 1 3.6.5c0 1.2-1 2.4-3.6 4.4Z"
+          stroke-width=".8"
+        />
+      </symbol>
+      <symbol
+        id="i-clock"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-linecap="round"
+      >
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7v5.2l3.4 2" />
+      </symbol>
+      <symbol
+        id="i-pin"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M12 21.5s6.5-5.7 6.5-11.2a6.5 6.5 0 0 0-13 0c0 5.5 6.5 11.2 6.5 11.2Z"
+        />
+        <circle cx="12" cy="10.2" r="2.4" />
+      </symbol>
+      <symbol
+        id="i-car"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M4 16.5v-4l2-4.6a1.5 1.5 0 0 1 1.4-.9h9.2a1.5 1.5 0 0 1 1.4.9l2 4.6v4M3 16.5h18M4 12.5h16"
+        />
+        <circle cx="7.5" cy="16.5" r="1.6" />
+        <circle cx="16.5" cy="16.5" r="1.6" />
+      </symbol>
+      <symbol
+        id="i-glass"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M7.5 3.5h9c.3 4.6-.8 8-4.5 8.4-3.7-.4-4.8-3.8-4.5-8.4ZM12 12v8M8.5 20.5h7M7.8 7.4h8.4"
+        />
+      </symbol>
+      <symbol
+        id="i-rings"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-linecap="round"
+      >
+        <circle cx="9" cy="14" r="5.2" />
+        <circle cx="15" cy="14" r="5.2" />
+        <path d="m7.6 6.2 1.4-2.2 1.4 2.2-1.4 1.6Z" stroke-width=".8" />
+      </symbol>
+      <symbol
+        id="i-note"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M9 18V6.5l10-2V16" />
+        <circle cx="6.8" cy="18" r="2.4" />
+        <circle cx="16.8" cy="16" r="2.4" />
+      </symbol>
+    </svg>
+
+    <!-- ============ PAGE 1 · OPENING (envelope) ============ -->
+    <div
+      id="opening"
+      class="opening"
+      role="region"
+      aria-label="Wedding invitation envelope"
+    >
+      <div class="opening-silk" aria-hidden="true"></div>
+
+      <div class="env-body" aria-hidden="true">
+        <div class="paper"></div>
+        <div class="flap-seat" id="flapSeat"></div>
+        <div class="sheen"></div>
+      </div>
+
+      <!-- the flap carries the lace, the embossed monogram and the pearl -->
+      <div class="env-flap" id="flap">
+        <div class="flap-paper paper" id="flapPaper"></div>
+        <svg class="lace" id="lace" aria-hidden="true"></svg>
+        <div class="monogram" id="monogram" role="img" aria-label="M E">
+          <span class="mono-m">M</span><span class="mono-e">E</span>
+        </div>
+        <button
+          class="pearl"
+          id="pearl"
+          type="button"
+          aria-label="Open the invitation"
+        >
+          <span class="pearl-ring"></span><span class="pearl-ring r2"></span>
+        </button>
+      </div>
+
+      <span class="video-hint" id="videoHint" hidden aria-hidden="true"
+        ><i></i><i></i
+      ></span>
+
+      <video
+        id="openVideo"
+        class="open-video"
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablepictureinpicture
+        tabindex="-1"
+        aria-hidden="true"
+      ></video>
+    </div>
+
+    <!-- music toggle (appears after opening, hidden if the mp3 is missing) -->
+    <button
+      id="musicBtn"
+      class="music-btn"
+      type="button"
+      aria-label="Music"
+      aria-pressed="false"
+      hidden
+    >
+      <svg class="ico"><use href="#i-note" /></svg
+      ><span class="music-slash"></span>
+    </button>
+
+    <!-- scroll indicator -->
+    <button
+      id="scrollCue"
+      class="scroll-cue"
+      type="button"
+      aria-label="Scroll down"
+    >
+      <span class="cue-line"></span
+      ><svg
+        class="cue-arrow"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+
+    <main id="invitation" class="invitation" aria-label="Wedding invitation">
+      <!-- ============ PAGE 2 · ANNOUNCEMENT ============ -->
+      <section
+        id="p2"
+        class="page page-silk"
+        data-page="2"
+        aria-labelledby="names"
+      >
+        <div class="veil"></div>
+        <div class="wrap">
+          <div class="art art-h reveal">
+            <img
+              class="flourish"
+              src="assets/images/decorative-elements/flourish.svg"
+              alt=""
+              width="300"
+              height="56"
+              onerror="this.remove()"
+            />
+          </div>
+          <p class="intro reveal" data-text="intro"></p>
+          <h1 id="names" class="names reveal">
+            <span class="name n1" data-text="name1"></span>
+            <span class="joiner" data-text="joiner"></span>
+            <span class="name n2" data-text="name2"></span>
+          </h1>
+          <p class="tagline reveal" data-text="tagline"></p>
+          <p class="date-line reveal" data-text="dateShort"></p>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 3 · COUNTDOWN ============ -->
+      <section
+        id="p3"
+        class="page page-white"
+        data-page="3"
+        aria-labelledby="cdTitle"
+      >
+        <div class="wrap">
+          <svg class="ico heart-ico reveal" aria-hidden="true">
+            <use href="#i-heart" />
+          </svg>
+          <h2
+            id="cdTitle"
+            class="script-title reveal"
+            data-text="countdownTitle"
+          ></h2>
+          <div
+            class="countdown reveal"
+            id="countdown"
+            role="timer"
+            aria-label="Countdown"
+          >
+            <div class="cd-cell">
+              <span class="cd-num" data-cd="days">00</span
+              ><span class="cd-label" data-text="lblDays"></span>
+            </div>
+            <span class="cd-sep" aria-hidden="true">·</span>
+            <div class="cd-cell">
+              <span class="cd-num" data-cd="hours">00</span
+              ><span class="cd-label" data-text="lblHours"></span>
+            </div>
+            <span class="cd-sep" aria-hidden="true">·</span>
+            <div class="cd-cell">
+              <span class="cd-num" data-cd="minutes">00</span
+              ><span class="cd-label" data-text="lblMinutes"></span>
+            </div>
+            <span class="cd-sep" aria-hidden="true">·</span>
+            <div class="cd-cell">
+              <span class="cd-num" data-cd="seconds">00</span
+              ><span class="cd-label" data-text="lblSeconds"></span>
+            </div>
+          </div>
+          <div class="heart-rule reveal" aria-hidden="true">
+            <svg class="ico"><use href="#i-heart" /></svg>
+          </div>
+          <div class="art art-v reveal">
+            <img
+              class="couple"
+              src="assets/images/couple-illustration.svg"
+              alt="Fine-line illustration of a bride and groom holding hands"
+              width="240"
+              height="250"
+              onerror="this.remove()"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 4 · EVENT DETAILS ============ -->
+      <section
+        id="p4"
+        class="page page-white"
+        data-page="4"
+        aria-labelledby="detTitle"
+      >
+        <div class="wrap wide">
+          <p class="intro reveal" data-text="detailsIntro"></p>
+          <h2
+            id="detTitle"
+            class="caps-title reveal"
+            data-text="detailsTitle"
+          ></h2>
+          <div class="event-grid">
+            <div class="event-info">
+              <div class="heart-rule reveal" aria-hidden="true">
+                <svg class="ico"><use href="#i-heart" /></svg>
+              </div>
+              <p class="label reveal" data-text="weekday"></p>
+              <p class="date-big reveal">
+                <svg class="ico thin" aria-hidden="true">
+                  <use href="#i-calendar" /></svg
+                ><span data-text="dateLong"></span>
+              </p>
+              <p class="time reveal">
+                <span class="line-s"></span
+                ><svg class="ico thin" aria-hidden="true">
+                  <use href="#i-clock" /></svg
+                ><span data-text="time"></span><span class="line-s"></span>
+              </p>
+              <div class="heart-rule reveal" aria-hidden="true">
+                <svg class="ico"><use href="#i-heart" /></svg>
+              </div>
+            </div>
+            <div class="event-venue">
+              <div class="art art-v reveal">
+                <img
+                  class="venue"
+                  src="assets/images/wedding-illustration.svg"
+                  alt="Fine-line illustration of the wedding venue"
+                  width="400"
+                  height="210"
+                  onerror="this.remove()"
+                />
+              </div>
+              <div class="pin-rule reveal" aria-hidden="true">
+                <svg class="ico thin"><use href="#i-pin" /></svg>
+              </div>
+              <p class="label reveal" data-text="venueLabel"></p>
+              <p class="venue-name reveal" data-text="venueName"></p>
+              <p class="venue-place reveal" data-text="venueAddress"></p>
+              <hr class="thin-rule reveal" />
+              <p class="label reveal" data-text="directionsLabel"></p>
+              <a
+                id="mapsLink"
+                class="maps reveal"
+                href="https://www.google.com/maps/search/?api=1&amp;query=R1206%2C%20Gostivar%201230"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="maps-main"
+                  ><svg class="ico thin" aria-hidden="true">
+                    <use href="#i-pin" /></svg
+                  ><span data-text="mapsLinkText"></span
+                ></span>
+                <span class="maps-addr" data-text="mapsAddress"></span>
+              </a>
+              <div class="map-embed reveal">
+                <iframe
+                  id="mapFrame"
+                  title="Map"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 5 · SCHEDULE ============ -->
+      <section
+        id="p5"
+        class="page page-white"
+        data-page="5"
+        aria-labelledby="schTitle"
+      >
+        <div class="wrap">
+          <h2
+            id="schTitle"
+            class="caps-title reveal"
+            data-text="scheduleTitle"
+          ></h2>
+          <div class="heart-rule reveal" aria-hidden="true">
+            <svg class="ico"><use href="#i-heart" /></svg>
+          </div>
+          <ol class="timeline reveal" id="timeline"></ol>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 6 · FINAL MESSAGE ============ -->
+      <section
+        id="p6"
+        class="page page-silk page-final"
+        data-page="6"
+        aria-labelledby="finalNames"
+      >
+        <div class="veil veil-soft"></div>
+        <div class="floaters" aria-hidden="true">
+          <svg><use href="#i-heart" /></svg><svg><use href="#i-heart" /></svg
+          ><svg><use href="#i-heart" /></svg><svg><use href="#i-heart" /></svg
+          ><svg><use href="#i-heart" /></svg>
+        </div>
+        <div class="wrap">
+          <div class="art art-h reveal">
+            <img
+              class="rings"
+              src="assets/images/decorative-elements/rings-flourish.svg"
+              alt=""
+              width="400"
+              height="80"
+              onerror="this.remove()"
+            />
+          </div>
+          <p class="label reveal" data-text="closing"></p>
+          <h2
+            id="finalNames"
+            class="final-names reveal"
+            data-text="finalNames"
+          ></h2>
+          <div class="heart-rule soft reveal" aria-hidden="true">
+            <svg class="ico"><use href="#i-heart" /></svg>
+          </div>
+          <p class="final-msg reveal" data-text="finalMessage"></p>
+          <p class="date-line reveal" data-text="finalDate"></p>
+        </div>
+      </section>
+    </main>
+
+    <noscript
+      ><p
+        style="
+          position: fixed;
+          inset: auto 0 1rem;
+          text-align: center;
+          font: 14px sans-serif;
+        "
+      >
+        Please enable JavaScript to view the invitation.
+      </p></noscript
+    >
+
+    <!-- order matters: config first, then helpers, then the opening, then the app -->
+    <script src="js/config.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/scrolling.js"></script>
+    <script src="js/opening.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

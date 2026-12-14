@@ -1,0 +1,2 @@
+Place your background music here and name it exactly:  wedding-music.mp3
+If it is missing, the website works normally and the music button simply does not appear.

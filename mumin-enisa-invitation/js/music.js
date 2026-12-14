@@ -1,0 +1,39 @@
+/* Music — optional background music. Starts only after the guest taps the pearl,
+   keeps playing while scrolling, and the site works normally if the file is missing. */
+const Music = (() => {
+  let audio, btn, usable = false;
+
+  function sync() {
+    if (!btn) return;
+    const playing = audio && !audio.paused;
+    btn.classList.toggle("is-off", !playing);
+    btn.setAttribute("aria-pressed", String(!!playing));
+    btn.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+  }
+
+  function init() {
+    btn = document.getElementById("musicBtn");
+    if (!CONFIG.musicEnabled || !CONFIG.backgroundMusic) return;
+    audio = new Audio();
+    audio.loop = true;
+    audio.preload = "auto";
+    audio.volume = CONFIG.musicVolume;
+    audio.addEventListener("canplay", () => { usable = true; });
+    audio.addEventListener("error", () => { usable = false; if (btn) btn.hidden = true; });
+    audio.addEventListener("play", sync);
+    audio.addEventListener("pause", sync);
+    audio.src = CONFIG.backgroundMusic;
+    btn.addEventListener("click", () => {
+      if (audio.paused) audio.play().catch(() => {}); else audio.pause();
+    });
+  }
+
+  // Called from the guest's tap (a user gesture, so browsers allow playback).
+  function start() {
+    if (!audio || audio.error) return;
+    audio.play().then(() => { btn.hidden = false; sync(); }).catch(() => {});
+    // reveal the button as soon as the file proves valid
+    audio.addEventListener("canplay", () => { if (!audio.error) btn.hidden = false; sync(); }, { once: true });
+  }
+  return { init, start };
+})();

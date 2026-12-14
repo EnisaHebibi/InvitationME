@@ -1,0 +1,77 @@
+/* ==========================================================================
+   responsive.css — mobile is the base (style.css). Here: small phones,
+   tablets, laptops, desktops and short landscape screens.
+   ========================================================================== */
+
+/* very small phones */
+@media (max-width: 359px) {
+  .page { padding-left: 1rem; padding-right: 1rem; }
+  .t-item { grid-template-columns: 4rem 2.6rem 1fr; }
+  .timeline::before { left: 5.7rem; }
+  .t-time { font-size: 1.5rem; }
+  .t-text { font-size: 1.12rem; padding-left: .6rem; }
+  .cd-cell { min-width: 2.6rem; }
+}
+
+/* tablets */
+@media (min-width: 700px) {
+  .wrap, .wrap.wide { max-width: 40rem; }
+  .intro { font-size: 1.35rem; max-width: 33rem; }
+  .tagline { font-size: 1.35rem; max-width: 26rem; }
+  .name { font-size: 7.6rem; }
+  .joiner { font-size: 1.4rem; }
+  .script-title { font-size: 2.7rem; max-width: 30rem; }
+  .cd-num { font-size: 4.6rem; }
+  .cd-cell { min-width: 5.2rem; }
+  .countdown { gap: 1.6rem; }
+  .cd-label { font-size: .62rem; }
+  .caps-title { font-size: 1.8rem; }
+  .final-names { font-size: 7rem; }
+  .timeline { max-width: 30rem; }
+  .t-item { grid-template-columns: 5.4rem 3.4rem 1fr; }
+  .timeline::before { left: 7.6rem; }
+  .t-time { font-size: 2.1rem; }
+  .t-text { font-size: 1.45rem; }
+  .t-node { width: 3rem; height: 3rem; }
+  .music-btn { top: calc(env(safe-area-inset-top, 0px) + 22px); right: 22px; }
+}
+
+/* laptops & desktops — composed, centred, not just enlarged */
+@media (min-width: 1024px) {
+  .page-silk .wrap {                                  /* a soft veil card floating on the silk */
+    max-width: 46rem; padding: clamp(3rem, 6vh, 4.5rem) 4rem;
+    background: rgba(255, 253, 249, .34); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+    border: 1px solid rgba(255, 255, 255, .55);
+  }
+  .page-final .wrap { background: rgba(255, 253, 249, .2); }
+  .name { font-size: 8.4rem; }
+  .intro, .tagline { font-size: 1.4rem; }
+
+  #p4 .wrap.wide { max-width: 64rem; }
+  .event-grid { flex-direction: row; align-items: center; justify-content: center; gap: 5rem; margin-top: 1rem; }
+  .event-info { flex: 1 1 0; }
+  .event-venue { flex: 1.15 1 0; }
+  .event-venue .venue { margin-top: 0; }
+  #p4 .intro { max-width: 40rem; }
+
+  .timeline { max-width: 34rem; }
+  .t-item { grid-template-columns: 6.4rem 3.6rem 1fr; padding: 1.8rem 0; }
+  .timeline::before { left: 8.7rem; }
+  .couple { width: 15rem; }
+}
+
+@media (min-width: 1600px) {
+  html { font-size: 112.5%; }
+}
+
+/* short landscape screens (phones turned sideways) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .page { padding-top: 2.5rem; padding-bottom: 3rem; min-height: 0; }
+  .name { font-size: 4.2rem; }
+  .names { margin: 1rem 0; }
+  .flourish, .rings { margin-bottom: 1rem; }
+  .final-names { font-size: 4rem; }
+  .countdown { margin-top: 1.6rem; }
+  .cd-num { font-size: 2.6rem; }
+  .scroll-cue { height: 56px; }
+}

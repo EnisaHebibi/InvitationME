@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 56" fill="none" stroke="#33302E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><title>Ornament</title>
+<defs><g id="h"><path d="M146 32 C132 14 112 14 102 26 C94 36 80 38 72 30 C66 24 70 16 78 17 C84 18 84 25 79 26"/><path d="M98 27 C92 20 98 12 106 16"/><path d="M68 31 C52 42 34 36 22 28 C16 24 10 26 6 30" /><path d="M122 18 C118 10 124 5 130 8"/></g></defs>
+<use href="#h"/><use href="#h" transform="translate(300 0) scale(-1 1)"/>
+<path d="M150 38 C143 33 139 29 139 25.5 A5.2 5.2 0 0 1 150 24 A5.2 5.2 0 0 1 161 25.5 C161 29 157 33 150 38Z" fill="#33302E" stroke="none"/>
+<circle cx="150" cy="14" r="1.2" fill="#33302E" stroke="none"/></svg>

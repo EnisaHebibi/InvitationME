@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" fill="none" stroke="#33302E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><title>Rings</title>
+<defs><g id="s"><path d="M178 44 C160 50 150 30 128 34 C108 38 112 56 126 52 C140 48 132 30 108 28 C84 26 70 44 48 44 C34 44 22 38 10 40"/><path d="M52 44 C66 52 90 58 112 52" stroke-width=".6" opacity=".7"/></g></defs>
+<use href="#s"/><use href="#s" transform="translate(400 0) scale(-1 1)"/>
+<g transform="rotate(-16 188 42)"><ellipse cx="188" cy="42" rx="19" ry="14.5" stroke-width="1.5"/><ellipse cx="188" cy="42" rx="16.2" ry="11.8" stroke-width=".6"/></g>
+<g transform="rotate(16 212 42)"><ellipse cx="212" cy="42" rx="19" ry="14.5" stroke-width="1.5"/><ellipse cx="212" cy="42" rx="16.2" ry="11.8" stroke-width=".6"/></g>
+<path d="M200 22.5 l3 -5 l3 5 l-3 3.5 z" stroke-width=".8"/></svg>
