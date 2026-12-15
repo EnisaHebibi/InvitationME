@@ -46,7 +46,7 @@ const CONFIG = {
     {
       time: "19:00",
       icon: "restaurant",
-      text: "Pritja e mysafirëve në restorant",
+      text: "Pritja e mysafireve në restorant(vetëm gra)",
     },
     { time: "20:30", icon: "rings", text: "Hyrja e çiftit në restorant" },
   ],
@@ -73,12 +73,12 @@ const CONFIG = {
     detailsIntro:
       "Me kënaqësi ndajmë me ju detajet e ditës sonë të veçantë:\n datën, orën dhe vendin ku do të festojmë së bashku.",
     detailsTitle: "DETAJET E EVENTIT",
-    weekday: "E HËNË",
-    dateLong: "28 DHJETOR 2026",
+    weekday: "E Hënë",
+    dateLong: "28 Dhjetor 2026",
     time: "19:00",
     venueLabel: "VENDI I CEREMONISË",
-    venueName: "NEW MIVERA",
-    venueAddress: "DEBRESH, MAQEDONIA E VERIUT",
+    venueName: "New Mivera",
+    venueAddress: "Debresh, Maqedonia e Veriut",
     directionsLabel: "UDHËZIME",
     mapsLinkText: "Hapni në Google Maps",
 
