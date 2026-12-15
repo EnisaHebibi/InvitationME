@@ -17,7 +17,18 @@ const Music = (() => {
     btn = document.getElementById("musicBtn");
     if (!CONFIG.musicEnabled || !CONFIG.backgroundMusic) return;
     audio = new Audio();
-    audio.loop = true;
+    audio.loop = false; // we loop manually so it restarts at musicStart, not 0
+    audio.addEventListener(
+      "loadedmetadata",
+      () => {
+        audio.currentTime = CONFIG.musicStart || 0;
+      },
+      { once: true },
+    );
+    audio.addEventListener("ended", () => {
+      audio.currentTime = CONFIG.musicStart || 0;
+      audio.play().catch(() => {});
+    });
     audio.preload = "auto";
     audio.volume = CONFIG.musicVolume;
     audio.addEventListener("canplay", () => {
