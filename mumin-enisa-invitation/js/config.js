@@ -21,6 +21,7 @@ const CONFIG = {
   backgroundMusic: "assets/audio/wedding-music.mp3",
   musicEnabled: true, // false = no music button at all
   musicVolume: 0.4, // 0 – 1
+  musicStart: 5, // seconds to skip at the start of the music
 
   images: {
     // replaceable backgrounds (missing file = CSS fallback)
