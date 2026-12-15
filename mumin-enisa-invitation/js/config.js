@@ -70,7 +70,7 @@ const CONFIG = {
 
     // Page 4
     detailsIntro:
-      "Me kënaqësi ndajmë me ju detajet e ditës sonë të veçantë: datën, orën dhe vendin ku do të festojmë së bashku.",
+      "Me kënaqësi ndajmë me ju detajet e ditës sonë të veçantë:\n datën, orën dhe vendin ku do të festojmë së bashku.",
     detailsTitle: "DETAJET E EVENTIT",
     weekday: "E HËNË",
     dateLong: "28 DHJETOR 2026",
