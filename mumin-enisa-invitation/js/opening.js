@@ -131,7 +131,7 @@ const Opening = (() => {
     video.addEventListener("error", useCss); // missing/unplayable → CSS envelope
     setTimeout(() => {
       if (videoState === "idle" && !busy) useCss();
-    }, 25000);
+    }, 15000);
     video.addEventListener("ended", finish);
     video.addEventListener("click", () => (busy ? finish() : start())); // tap starts; tap again skips
     if (CONFIG.openingPoster)
