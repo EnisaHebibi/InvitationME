@@ -18,13 +18,19 @@ const Music = (() => {
     if (!CONFIG.musicEnabled || !CONFIG.backgroundMusic) return;
     audio = new Audio();
     audio.loop = false; // we loop manually so it restarts at musicStart, not 0
-    audio.addEventListener(
-      "loadedmetadata",
-      () => {
-        audio.currentTime = CONFIG.musicStart || 0;
-      },
-      { once: true },
-    );
+    // audio.addEventListener(
+    //   "loadedmetadata",
+    //   () => {
+    //     audio.currentTime = CONFIG.musicStart || 0;
+    //   },
+    //   { once: true },
+    // );
+    let seeked = false;
+    audio.addEventListener("playing", () => {
+      const s = CONFIG.musicStart || 0;
+      if (!seeked && s && audio.currentTime < s - 0.5) audio.currentTime = s;
+      seeked = true;
+    });
     audio.addEventListener("ended", () => {
       audio.currentTime = CONFIG.musicStart || 0;
       audio.play().catch(() => {});
@@ -59,6 +65,9 @@ const Music = (() => {
 
   // Called from the guest's tap (a user gesture, so browsers allow playback).
   function start() {
+    try {
+      if (!audio.currentTime) audio.currentTime = CONFIG.musicStart || 0;
+    } catch (e) {}
     if (!audio || audio.error) return;
     audio
       .play()
