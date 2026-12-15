@@ -15,7 +15,7 @@ const CONFIG = {
 
   /* ---- media (replace the files, or point to new paths) ---- */
   openingVideo: "assets/videos/opening.mp4",
-  openingPoster: "", // optional: image shown while the video loads (e.g. its first frame, assets/images/poster.jpg)
+  openingPoster: "assets/images/poster.jpg", // optional: image shown while the video loads (e.g. its first frame, assets/images/poster.jpg)
   videoHint: { x: "50%", y: "47%" }, // optional pulsing ring over the pearl in YOUR video, e.g. { x: "12%", y: "55%" }  (null = no ring)
   openingVideoMuted: true, // true = video silent (recommended, music keeps playing). false = use the video's own sound
   backgroundMusic: "assets/audio/wedding-music.mp3",
