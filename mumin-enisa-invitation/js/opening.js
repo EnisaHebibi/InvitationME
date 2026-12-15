@@ -118,32 +118,134 @@ const Opening = (() => {
   }
 
   /* ---------- MODE 2: the guest's own video ---------- */
+  // function setupVideo() {
+  //   video.muted = CONFIG.openingVideoMuted !== false;
+  //   root.classList.add("video-first"); // show the video itself, not the CSS scene
+  //   const useCss = () => {
+  //     videoState = "failed";
+  //     root.classList.remove("video-first");
+  //   };
+  //   video.addEventListener("loadeddata", () => {
+  //     videoState = "ready";
+  //   });
+  //   video.addEventListener("error", useCss); // missing/unplayable → CSS envelope
+  //   setTimeout(() => {
+  //     if (videoState === "idle" && !busy) useCss();
+  //   }, 25000);
+  //   video.addEventListener("ended", finish);
+  //   video.addEventListener("click", () => (busy ? finish() : start())); // tap starts; tap again skips
+  //   if (CONFIG.openingPoster)
+  //     video.poster = new URL(CONFIG.openingPoster, document.baseURI).href;
+  //   video.src = CONFIG.openingVideo + "#t=0.001"; // makes mobile browsers paint the first frame
+  //   video.load();
+  //   const hint = $("videoHint");
+  //   if (CONFIG.videoHint) {
+  //     hint.style.left = CONFIG.videoHint.x;
+  //     hint.style.top = CONFIG.videoHint.y;
+  //     hint.hidden = false;
+  //   }
+  //   root.tabIndex = 0;
+  //   root.setAttribute("role", "button");
+  //   root.setAttribute("aria-label", "Open the invitation");
+  //   root.addEventListener("keydown", (e) => {
+  //     if ((e.key === "Enter" || e.key === " ") && !busy) {
+  //       e.preventDefault();
+  //       start();
+  //     }
+  //   });
+  // }
+
+  // function playVideo() {
+  //   if (videoState === "failed") return playCss();
+  //   root.classList.add("is-video");
+  //   video.currentTime = 0;
+  //   const p = video.play();
+  //   const fallback = () => {
+  //     root.classList.remove("is-video", "video-first");
+  //     playCss();
+  //   };
+  //   if (p && p.catch) p.catch(fallback);
+  //   // watchdog: if nothing is playing after 4 s, use the CSS animation instead
+  //   setTimeout(() => {
+  //     if (
+  //       !document.body.classList.contains("opened") &&
+  //       video.currentTime === 0 &&
+  //       !root.classList.contains("is-opening")
+  //     ) {
+  //       try {
+  //         video.pause();
+  //       } catch (e) {}
+  //       fallback();
+  //     }
+  //   }, 4000);
+  // }
+
+  // function start() {
+  //   if (busy) return;
+  //   busy = true;
+  //   pearl.classList.add("pressed");
+  //   Music.start(); // allowed: direct user gesture
+  //   CONFIG.openingMode === "video" ? playVideo() : playCss();
+  // }
+
   function setupVideo() {
     video.muted = CONFIG.openingVideoMuted !== false;
-    root.classList.add("video-first"); // show the video itself, not the CSS scene
-    const useCss = () => {
-      videoState = "failed";
-      root.classList.remove("video-first");
+    root.classList.add("video-first");
+    const loader = $("loader"),
+      pct = $("loaderPct");
+    const show = (n) => {
+      pct.textContent = Math.min(100, Math.round(n)) + "%";
     };
-    video.addEventListener("loadeddata", () => {
-      videoState = "ready";
-    });
-    video.addEventListener("error", useCss); // missing/unplayable → CSS envelope
-    setTimeout(() => {
-      if (videoState === "idle" && !busy) useCss();
-    }, 25000);
-    video.addEventListener("ended", finish);
-    video.addEventListener("click", () => (busy ? finish() : start())); // tap starts; tap again skips
-    if (CONFIG.openingPoster)
-      video.poster = new URL(CONFIG.openingPoster, document.baseURI).href;
-    video.src = CONFIG.openingVideo + "#t=0.001"; // makes mobile browsers paint the first frame
-    video.load();
     const hint = $("videoHint");
     if (CONFIG.videoHint) {
       hint.style.left = CONFIG.videoHint.x;
       hint.style.top = CONFIG.videoHint.y;
       hint.hidden = false;
     }
+
+    video.addEventListener("ended", finish);
+    video.addEventListener("click", () => (busy ? finish() : start()));
+    video.addEventListener("loadeddata", () => {
+      videoState = "ready";
+      show(100);
+      setTimeout(() => loader.classList.add("done"), 350);
+    });
+    video.addEventListener("error", () => {
+      videoState = "failed";
+      loader.classList.add("done");
+      finish();
+    });
+
+    fetch(CONFIG.openingVideo)
+      .then(async (res) => {
+        if (!res.ok) throw new Error("video " + res.status);
+        const total = +res.headers.get("Content-Length") || 0;
+        const reader = res.body.getReader(),
+          chunks = [];
+        let got = 0,
+          fake = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          got += value.length;
+          if (total) show(Math.min(99, (got / total) * 100));
+          else {
+            fake += (95 - fake) * 0.08;
+            show(fake);
+          }
+        }
+        video.src = URL.createObjectURL(
+          new Blob(chunks, { type: "video/mp4" }),
+        );
+        video.load();
+      })
+      .catch(() => {
+        videoState = "failed";
+        loader.classList.add("done");
+        finish();
+      });
+
     root.tabIndex = 0;
     root.setAttribute("role", "button");
     root.setAttribute("aria-label", "Open the invitation");
@@ -156,35 +258,18 @@ const Opening = (() => {
   }
 
   function playVideo() {
-    if (videoState === "failed") return playCss();
     root.classList.add("is-video");
     video.currentTime = 0;
     const p = video.play();
-    const fallback = () => {
-      root.classList.remove("is-video", "video-first");
-      playCss();
-    };
-    if (p && p.catch) p.catch(fallback);
-    // watchdog: if nothing is playing after 4 s, use the CSS animation instead
-    setTimeout(() => {
-      if (
-        !document.body.classList.contains("opened") &&
-        video.currentTime === 0 &&
-        !root.classList.contains("is-opening")
-      ) {
-        try {
-          video.pause();
-        } catch (e) {}
-        fallback();
-      }
-    }, 4000);
+    if (p && p.catch) p.catch(finish);
   }
 
   function start() {
     if (busy) return;
+    if (CONFIG.openingMode === "video" && videoState !== "ready") return;
     busy = true;
     pearl.classList.add("pressed");
-    Music.start(); // allowed: direct user gesture
+    Music.start();
     CONFIG.openingMode === "video" ? playVideo() : playCss();
   }
 
