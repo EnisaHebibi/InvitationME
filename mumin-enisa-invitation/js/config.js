@@ -42,7 +42,11 @@ const CONFIG = {
   /* ---- schedule (page 5). icon: car | glass | rings | heart ---- */
   schedule: [
     { time: "13:00", icon: "car", text: "Marrja e nuses në Negotinë" },
-    { time: "19:00", icon: "car", text: "Pritja e mysafirëve në restorant" },
+    {
+      time: "19:00",
+      icon: "restaurant",
+      text: "Pritja e mysafirëve në restorant",
+    },
     { time: "20:30", icon: "rings", text: "Hyrja e çiftit në restorant" },
   ],
 
