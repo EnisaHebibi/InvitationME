@@ -20,7 +20,7 @@ const CONFIG = {
   openingVideoMuted: true, // true = video silent (recommended, music keeps playing). false = use the video's own sound
   backgroundMusic: "assets/audio/wedding-music.mp3",
   musicEnabled: true, // false = no music button at all
-  musicVolume: 0.1, // 0 – 1
+  musicVolume: 0.2, // 0 – 1
 
   images: {
     // replaceable backgrounds (missing file = CSS fallback)
