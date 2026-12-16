@@ -55,7 +55,7 @@ const CONFIG = {
   text: {
     // Page 2
     intro:
-      "Me gëzim të madh ju ftojmë të bëheni pjesë e ditës sonë më të veçantë. Prania juaj do ta bëjë këtë çast edhe më të paharrueshëm.",
+      "Me gëzim të madh ju ftojmë të bëheni pjesë e ditës sonë më të veçantë.\n Prania juaj do ta bëjë këtë çast edhe më të paharrueshëm.",
     name1: "Mumin",
     joiner: "dhe",
     name2: "Enisa",
