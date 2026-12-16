@@ -1008,3 +1008,11 @@ body.opened .music-btn {
     transform: rotate(360deg);
   }
 }
+
+#schTitle::after {
+  display: none;
+}
+
+#detTitle::after {
+  display: none;
+}
