@@ -87,7 +87,7 @@ const CONFIG = {
 
     // Page 6
     closing: "Me dashuri,",
-    finalNames: "Familja Rexhepi & Familja Hebibi",
+    finalNames: "Familja Rexhepi \n&\nFamilja Hebibi",
     finalMessage:
       "Mezi presim t'ju shohim në ditën tonë të veçantë.\n\nJu lutemi që të konfirmoni ardhjen tuaj.",
     finalDate: "E hënë, 28 dhjetor 2026",
